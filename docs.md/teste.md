@@ -4,11 +4,11 @@
 
 Entrada
 
-Nome: João Silva
+Nome: Fabio Camargo
 
-Idade: 25
+Idade: 41
 
-Telefone: (67) 99999-9999
+Telefone: 67992090733
 
 Resultado esperado
 
@@ -24,11 +24,11 @@ Aprovado
 
 Entrada
 
-Nome: Maria Souza
+Nome: Geovane Correa
 
-Idade: 30
+Idade: 24
 
-Telefone: (67) 98888-8888
+Telefone: 67992698711
 
 Resultado esperado
 
