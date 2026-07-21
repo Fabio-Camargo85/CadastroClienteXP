@@ -1,28 +1,63 @@
 #include <stdio.h>
+#include <string.h>
+
+void limparBuffer() {
+    int c;
+    while ((c = getchar()) != '\n' && c != EOF);
+}
+
+void removerQuebraLinha(char *str) {
+    size_t len = strlen(str);
+    if (len > 0 && str[len - 1] == '\n') {
+        str[len - 1] = '\0';
+    }
+}
 
 int main() {
-
     char nome[50];
     int idade;
     char telefone[20];
 
     printf("=== CADASTRO DE CLIENTE ===\n\n");
 
-    printf("Nome: ");
-    fgets(nome, sizeof(nome), stdin);
+    do {
+        printf("Nome: ");
+        fgets(nome, sizeof(nome), stdin);
+        removerQuebraLinha(nome);
 
-    printf("Idade: ");
-    scanf("%d", &idade);
-    getchar();
+        if (strlen(nome) == 0) {
+            printf("Erro: O nome nao pode ser vazio. Tente novamente.\n");
+        }
+    } while (strlen(nome) == 0);
 
-    printf("Telefone: ");
-    fgets(telefone, sizeof(telefone), stdin);
+    while (1) {
+        printf("Idade: ");
+        if (scanf("%d", &idade) != 1) {
+            printf("Erro: Por favor, digite apenas numeros inteiros para a idade.\n");
+            limparBuffer();
+        } else if (idade <= 0 || idade > 120) {
+            printf("Erro: Idade invalida. Digite um valor entre 1 e 120.\n");
+            limparBuffer();
+        } else {
+            limparBuffer();
+            break;
+        }
+    }
 
-    printf("\nCadastro realizado com sucesso!\n\n");
+    do {
+        printf("Telefone: ");
+        fgets(telefone, sizeof(telefone), stdin);
+        removerQuebraLinha(telefone);
 
-    printf("Nome: %s", nome);
-    printf("Idade: %d\n", idade);
-    printf("Telefone: %s", telefone);
+        if (strlen(telefone) == 0) {
+            printf("Erro: O telefone nao pode ser vazio. Tente novamente.\n");
+        }
+    } while (strlen(telefone) == 0);
+
+    printf("\n--- Cadastro realizado com sucesso! ---\n\n");
+    printf("Nome: %s\n", nome);
+    printf("Idade: %d anos\n", idade);
+    printf("Telefone: %s\n", telefone);
 
     return 0;
 }
