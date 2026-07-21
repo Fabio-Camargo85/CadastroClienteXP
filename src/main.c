@@ -1,5 +1,6 @@
 #include <stdio.h>
 #include <string.h>
+#include <ctype.h>
 
 void limparBuffer() {
     int c;
@@ -11,6 +12,17 @@ void removerQuebraLinha(char *str) {
     if (len > 0 && str[len - 1] == '\n') {
         str[len - 1] = '\0';
     }
+}
+
+int validarNome(const char *str) {
+    if (strlen(str) == 0) return 0;
+
+    for (int i = 0; str[i] != '\0'; i++) {
+        if (!isalpha((unsigned char)str[i]) && str[i] != ' ') {
+            return 0;
+        }
+    }
+    return 1;
 }
 
 int main() {
@@ -25,10 +37,10 @@ int main() {
         fgets(nome, sizeof(nome), stdin);
         removerQuebraLinha(nome);
 
-        if (strlen(nome) == 0) {
-            printf("Erro: O nome nao pode ser vazio. Tente novamente.\n");
+        if (!validarNome(nome)) {
+            printf("Erro: O nome deve conter apenas letras e nao pode ser vazio. Tente novamente.\n");
         }
-    } while (strlen(nome) == 0);
+    } while (!validarNome(nome));
 
     while (1) {
         printf("Idade: ");
